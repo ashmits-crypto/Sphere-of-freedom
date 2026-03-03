@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respect & Freedom</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(to right,#e3f2fd,#ffffff);
+    color:#333;
+    scroll-behavior:smooth;
+}
+
+section{
+    padding:80px 10%;
+    text-align:center;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+h2{
+    font-size:36px;
+    margin-bottom:30px;
+}
+
+p{
+    font-size:18px;
+    max-width:800px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.tagline{
+    font-size:22px;
+    margin-top:20px;
+    opacity:0.9;
+}
+
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    width:280px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.button{
+    margin-top:30px;
+    padding:12px 25px;
+    background:#2c5364;
+    color:white;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.button:hover{
+    background:#1b3644;
+}
+
+.result{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+footer{
+    padding:30px;
+    background:#2c5364;
+    color:white;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Respect & Freedom</h1>
+    <p class="tagline">
+        Freedom Without Respect is Chaos. <br>
+        Respect Without Freedom is Control.
+    </p>
+</section>
+
+<!-- RESPECT -->
+<section>
+    <h2>What is Respect for Others?</h2>
+    <p>
+        Respect means valuing others’ opinions, cultures, beliefs, and individuality.
+        It is shown through listening, kindness, empathy, and fairness.
+        In a university environment, respect builds unity and trust.
+    </p>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>🗣 Respect in Words</h3>
+            <p>Listening carefully and speaking kindly without hurting others.</p>
+        </div>
+        <div class="card">
+            <h3>🤝 Respect in Actions</h3>
+            <p>Helping classmates, avoiding bullying, and being responsible.</p>
+        </div>
+        <div class="card">
+            <h3>🌍 Respect in Differences</h3>
+            <p>Accepting diversity in culture, religion, and perspectives.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FREEDOM -->
+<section>
+    <h2>What is Management of Freedom?</h2>
+    <p>
+        Freedom is not about doing anything without limits.
+        True freedom means understanding responsibilities.
+        It is balancing rights with discipline and ethical choices.
+    </p>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Rights</h3>
+            <p>Every student has the right to express ideas and grow.</p>
+        </div>
+        <div class="card">
+            <h3>Responsibility</h3>
+            <p>Using that freedom wisely without harming others.</p>
+        </div>
+    </div>
+</section>
+
+<!-- BALANCE -->
+<section>
+    <h2>When Freedom Meets Respect</h2>
+    <p>
+        Without respect, freedom turns into selfishness.
+        Without freedom, respect turns into suppression.
+        Holistic education teaches balance between both.
+    </p>
+</section>
+
+<!-- INTERACTIVE -->
+<section>
+    <h2>Interactive Scenario</h2>
+    <p>You disagree with your friend's presentation in class. What do you do?</p>
+
+    <button class="button" onclick="showResult('A')">
+        Interrupt and argue loudly
+    </button>
+
+    <button class="button" onclick="showResult('B')">
+        Listen and respectfully question
+    </button>
+
+    <div class="result" id="scenarioResult"></div>
+</section>
+
+<!-- RESPECT METER -->
+<section>
+    <h2>Respect Meter</h2>
+    <p>Click below to see your commitment level.</p>
+    <button class="button" onclick="respectMeter()">Check My Level</button>
+    <div class="result" id="meterResult"></div>
+</section>
+
+<!-- PLEDGE -->
+<section>
+    <h2>Take the Pledge</h2>
+    <p>I choose responsible freedom and mutual respect.</p>
+    <button class="button" onclick="pledge()">I Agree</button>
+    <div class="result" id="pledgeResult"></div>
+</section>
+
+<!-- QUOTE -->
+<section>
+    <h2>Final Thought</h2>
+    <p>
+        "Freedom is not worth having if it does not include the freedom to make mistakes."
+        – :contentReference[oaicite:0]{index=0}
+    </p>
+</section>
+
+<footer>
+    Holistic Education Development Session | Respect & Freedom
+</footer>
+
+<script>
+function showResult(choice){
+    if(choice === 'A'){
+        document.getElementById("scenarioResult").innerHTML =
+        "❌ This shows misuse of freedom and lack of respect.";
+    }else{
+        document.getElementById("scenarioResult").innerHTML =
+        "✅ This shows responsible freedom and respect for others.";
+    }
+}
+
+function respectMeter(){
+    let level = Math.floor(Math.random() * 21) + 80;
+    document.getElementById("meterResult").innerHTML =
+    "Your Respect Level: " + level + "% 🌟";
+}
+
+function pledge(){
+    document.getElementById("pledgeResult").innerHTML =
+    "Thank you for choosing harmony and responsibility!";
+}
+</script>
+
+</body>
+</html>
